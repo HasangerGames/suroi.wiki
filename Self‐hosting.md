@@ -95,8 +95,8 @@ nano /etc/nginx/sites-available/suroi.conf
 And populate it with the following content:
 ```nginx
 server {
-	listen 80 default_server;
-	listen [::]:80 default_server;
+    listen 80 default_server;
+    listen [::]:80 default_server;
 
     server_name _;
 
