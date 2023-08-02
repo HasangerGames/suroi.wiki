@@ -88,6 +88,14 @@ pnpm build
 
 ### Setting up NGINX
 We will now setup NGINX to serve the client, server API, and WebSocket server.
+
+First, remove the default file:
+```sh
+unlink /etc/nginx/sites-enabled/default
+rm /etc/nginx/sites-available/default
+```
+
+Create a new file:
 ```sh
 nano /etc/nginx/sites-available/suroi.conf
 ```
@@ -154,6 +162,7 @@ Next, we will create a systemd unit file, which will ensure our application star
 nano /etc/systemd/system/suroi.service
 ```
 
+And populate it with the following content:
 ```ini
 [Unit]
 Description=Suroi dedicated server.
