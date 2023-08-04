@@ -43,7 +43,7 @@ If you see a notice notifying you of the machine you have just logged into, cong
 
 ### Dependencies
 [Suroi](https://github.com/HasangerGames/suroi) requires a few dependencies:
- * [git](https://git-scm.com)
+ * [Git](https://git-scm.com)
  * [NGINX](https://nginx.org)
  * [Node.js](https://nodejs.org)
  * [pnpm](https://pnpm.io)
@@ -86,13 +86,20 @@ Build the client & server:
 pnpm build
 ```
 
+Make sure the build directory has the proper permissions:
+```sh
+sudo chown -R www-data:www-data /home/myusername/client/dist
+```
+
+**NOTE:** If you are logged in as root, use `/root/client/dist` as the path instead.
+
 ### Setting up NGINX
 We will now setup NGINX to serve the client, server API, and WebSocket server.
 
 First, remove the default file:
 ```sh
-unlink /etc/nginx/sites-enabled/default
-rm /etc/nginx/sites-available/default
+sudo unlink /etc/nginx/sites-enabled/default
+sudo rm /etc/nginx/sites-available/default
 ```
 
 Create a new file:
@@ -153,13 +160,13 @@ Save the file using `Ctrl + X`, and press `Y` to confirm the file name.
 To enable the configuration:
 ```sh
 sudo ln -s /etc/nginx/sites-available/suroi.conf /etc/nginx/sites-enabled/suroi.conf
-systemctl restart nginx
+sudo systemctl restart nginx
 ```
 
 ### Running the game server
 Next, we will create a systemd unit file, which will ensure our application starts at boot and won't terminate if we end our SSH session:
 ```sh
-nano /etc/systemd/system/suroi.service
+sudo nano /etc/systemd/system/suroi.service
 ```
 
 And populate it with the following content:
@@ -183,8 +190,8 @@ Save the file using `Ctrl + X`, and press `Y` to confirm the file name.
 
 Enable the unit:
 ```sh
-systemctl daemon-reload
-systemctl enable --now suroi
+sudo systemctl daemon-reload
+sudo systemctl enable --now suroi
 ```
 
 If you've done everything correctly, you should be able to access the server at `http://youriphere` (ex: `http://1.1.1.1`).
@@ -198,15 +205,15 @@ sudo apt -y install ufw fail2ban
 
 Allow the correct ports.
 ```sh
-ufw limit 22/tcp
-ufw allow 80/tcp
+sudo ufw limit 22/tcp
+sudo ufw allow 80/tcp
 ```
 
 **NOTE:** If you are using an SSH port other than 22, adjust accordingly.
 
 Enable the firewall.
 ```sh
-ufw enable
+sudo ufw enable
 ```
 
 And that's it! You're all good to go.
