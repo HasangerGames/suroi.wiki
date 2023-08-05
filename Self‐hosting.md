@@ -91,7 +91,7 @@ Make sure the build directory has the proper permissions:
 sudo chown -R www-data:www-data /home/myusername/client/dist
 ```
 
-**NOTE:** If you are logged in as root, use `/root/client/dist` as the path instead.
+**NOTE:** If you are logged in as root, use `/root/suroi/client/dist` as the path instead.
 
 ### Setting up NGINX
 We will now setup NGINX to serve the client, server API, and WebSocket server.
@@ -153,7 +153,7 @@ server {
 ```
 Replace `myusernamehere` with the username you logged in with.
 
-**NOTE:** If you are logged in as root, replace the entire path with `/root/client/dist`.
+**NOTE:** If you are logged in as root, replace the entire path with `/root/suroi/client/dist`.
 
 Save the file using `Ctrl + X`, and press `Y` to confirm the file name.
 
