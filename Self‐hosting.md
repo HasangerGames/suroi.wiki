@@ -81,6 +81,29 @@ Install the necessary dependencies:
 pnpm install
 ```
 
+Update the server config file's dev region:
+```
+nano server/src/config.ts
+```
+```ts
+export const Config = {
+    host: "0.0.0.0",
+    port: 8000,
+
+    regions: {
+        dev: "ws://YOURPUBLICIPHERE",
+        na: "wss://suroi.io",
+        eu: "wss://eu.suroi.io",
+        sa: "wss://sa.suroi.io",
+        as: "wss://as.suroi.io"
+    },
+    defaultRegion: "na",
+    thisRegion: "dev",
+    // ...
+```
+
+changing `host` to `0.0.0.0` and `regions.dev`. Replace `YOURPUBLICIPHERE` with your public IP.
+
 Build the client & server:
 ```sh
 pnpm build
