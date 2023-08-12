@@ -70,8 +70,9 @@ npm i -g pnpm
 ```
 
 ### Building source
-Next, clone the repository and traverse into it:
+Next, cd into `/opt`, clone the repository and traverse into it:
 ```sh
+cd /opt
 git clone https://github.com/HasangerGames/suroi.git suroi
 cd suroi
 ```
@@ -111,10 +112,8 @@ pnpm build
 
 Make sure the build directory has the proper permissions:
 ```sh
-sudo chown -R www-data:www-data /home/myusername/client/dist
+sudo chown -R www-data:www-data /opt/suroi/client/dist
 ```
-
-**NOTE:** If you are logged in as root, use `/root/suroi/client/dist` as the path instead.
 
 ### Setting up NGINX
 We will now setup NGINX to serve the client, server API, and WebSocket server.
@@ -140,7 +139,7 @@ server {
 
     # Client build
     location / {
-        root /home/myusername/client/dist;
+        root /opt/suroi/client/dist;
     }
 
     # API server
@@ -174,9 +173,6 @@ server {
     }
 }
 ```
-Replace `myusernamehere` with the username you logged in with.
-
-**NOTE:** If you are logged in as root, replace the entire path with `/root/suroi/client/dist`.
 
 Save the file using `Ctrl + X`, and press `Y` to confirm the file name.
 
@@ -199,15 +195,12 @@ Description=Suroi dedicated server.
 
 [Service]
 Type=simple
-WorkingDirectory=/home/myusernamehere/suroi
+WorkingDirectory=/opt/suroi
 ExecStart=/usr/bin/pnpm start
 
 [Install]
 WantedBy=multi-user.target
 ```
-Replace `myusernamehere` with your username.
-
-**NOTE:** If you are logged in as root, replace the path in `WorkingDirectory` with `/root/suroi`.
 
 Save the file using `Ctrl + X`, and press `Y` to confirm the file name.
 
