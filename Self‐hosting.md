@@ -70,7 +70,7 @@ npm i -g pnpm
 ```
 
 ### Building source
-Next, cd into `/opt`, clone the repository and traverse into it:
+Next, move into `/opt`, clone the repository and traverse into it:
 ```sh
 cd /opt
 git clone https://github.com/HasangerGames/suroi.git suroi
