@@ -82,28 +82,32 @@ Install the necessary dependencies:
 pnpm install
 ```
 
-Update the server config file's dev region:
-```
+Update the server config file's:
+```sh
 nano server/src/config.ts
 ```
 ```ts
 export const Config = {
     host: "0.0.0.0",
     port: 8000,
-
-    regions: {
-        dev: "ws://YOURPUBLICIPHERE",
-        na: "wss://suroi.io",
-        eu: "wss://eu.suroi.io",
-        sa: "wss://sa.suroi.io",
-        as: "wss://as.suroi.io"
-    },
-    defaultRegion: "na",
-    thisRegion: "dev",
     // ...
 ```
 
-changing `host` to `0.0.0.0` and `regions.dev`. Replace `YOURPUBLICIPHERE` with your public IP.
+changing `host` to `0.0.0.0`.
+
+Update the client config:
+```sh
+nano client/src/scripts/config.ts
+```
+```ts
+export const Config = {
+    regions: {
+        default: { name: "My cool server", address: "YOURPUBLICIPHERE", https: false }
+    },
+    defaultRegion: "default"
+    // ...
+```
+Replace `YOURPUBLICIPHERE` with your public IP and set `https` to `true` if you have https
 
 Build the client & server:
 ```sh
